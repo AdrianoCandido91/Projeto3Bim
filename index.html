@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site com Menu de Acessibilidade</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container-main {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 2rem auto;
+            padding: 2rem;
+            max-width: 1200px;
+        }
+
+        /* Menu de Acessibilidade */
+        .menu-acessibilidade {
+            position: fixed;
+            top: 2rem;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .rotacao-botao {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            border-radius: 10px 10px 0 0 !important;
+            padding: 15px 8px !important;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .rotacao-botao:hover {
+            transform: rotate(180deg) scale(1.05);
+        }
+
+        .opcoes-acessibilidade {
+            background: #fff;
+            border: 2px solid #0d6efd;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: -2px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .opcoes-acessibilidade.ativo {
+            transform: translateX(0);
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .apresenta-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .apresenta-lista button {
+            border-radius: 8px !important;
+            padding: 8px 16px !important;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        .apresenta-lista button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255,255,255,0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #0d6efd !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #6c757d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Cards */
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: linear-gradient(45deg, #0d6efd, #6610f2);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #343a40;
+            color: white;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-radius: 15px 15px 0 0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .menu-acessibilidade {
+                right: 10px;
+                top: 1rem;
+            }
+            
+            .rotacao-botao {
+                padding: 10px 6px !important;
+                font-size: 12px;
+            }
+        }
+
+        /* Animações */
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu de Acessibilidade -->
+    <div id="acessibilidade" class="menu-acessibilidade">
+        <button id="botao-acessibilidade" class="btn btn-primary fw-bold rotacao-botao">acessibilidade</button>
+        <div id="opcoes-acessibilidade" class="opcoes-acessibilidade apresenta-lista">
+            <button id="aumentar-fonte" class="btn btn-primary fw-bold">A+</button>
+            <button id="diminuir-fonte" class="btn btn-primary fw-bold">A-</button>
+            <button id="alto-contraste" class="btn btn-secondary fw-bold">Contraste</button>
+            <button id="reset-fonte" class="btn btn-warning fw-bold">Reset</button>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">🌟 Site Acessível</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <div class="container-main fade-in" style="margin-top: 80px;">
+        <!-- Hero Section -->
+        <section id="inicio" class="hero">
+            <h1>Bem-vindo(a) ao Nosso Site Acessível</h1>
+            <p>Um exemplo de como implementar recursos de acessibilidade de forma elegante e funcional. Teste nosso menu de acessibilidade no canto superior direito!</p>
+            <button class="btn btn-primary btn-lg mt-3">Explore Agora</button>
+        </section>
+
+        <!-- Sobre -->
+        <section id="sobre" class="my-5">
+            <div class="row">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Sobre Acessibilidade Web</h2>
+                    <p>A acessibilidade web é fundamental para garantir que todas as pessoas, independentemente de suas habilidades ou limitações, possam navegar e interagir com sites de forma eficaz.</p>
+                    <p>Nosso menu de acessibilidade oferece controles simples para ajustar o tamanho da fonte e o contraste, tornando o conteúdo mais legível para diferentes necessidades visuais.</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">🎯 Recursos Implementados</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li>✅ Controle de tamanho de fonte</li>
+                                <li>✅ Modo de alto contraste</li>
+                                <li>✅ Menu fixo e acessível</li>
+                                <li>✅ Design responsivo</li>
+                                <li>✅ Navegação por teclado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Serviços -->
+        <section id="servicos" class="my-5">
+            <h2 class="text-center mb-5">Nossos Serviços</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>🎨 Design Inclusivo</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Criamos interfaces que funcionam para todos os usuários, considerando diferentes necessidades e preferências de acessibilidade.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>⚡ Performance</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Sites rápidos e otimizados que carregam rapidamente em qualquer dispositivo, garantindo uma experiência fluida.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>🔧 Manutenção</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Suporte contínuo e atualizações regulares para manter seu site sempre funcionando perfeitamente.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demonstração -->
+        <section class="my-5">
+            <div class="card">
+                <div class="card-header">
+                    <h3>📝 Teste o Menu de Acessibilidade</h3>
+                </div>
+                <div class="card-body">
+                    <p>Use o menu de acessibilidade no canto superior direito para:</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Aumentar Fonte (A+)</h5>
+                            <p>Clique no botão A+ para aumentar o tamanho do texto e melhorar a legibilidade.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Diminuir Fonte (A-)</h5>
+                            <p>Use o botão A- para reduzir o tamanho da fonte quando necessário.</p>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <h5>Alto Contraste</h5>
+                            <p>Ative o modo de alto contraste para melhor visibilidade do conteúdo.</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Reset</h5>
+                            <p>Restaure todas as configurações para os valores padrão.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <h5>Site Acessível</h5>
+            <p>Demonstrando boas práticas de acessibilidade web</p>
+            <p>&copy; 2025 - Todos os direitos reservados
+                -- AdrianoCandido 3°B
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Variáveis para controle do menu e fonte
+        let menuAberto = false;
+        let tamanhoFonte = 16; // Tamanho base em pixels
+        let altoContraste = false;
+
+        // Elementos do DOM
+        const botaoAcessibilidade = document.getElementById('botao-acessibilidade');
+        const opcoesAcessibilidade = document.getElementById('opcoes-acessibilidade');
+        const botaoAumentar = document.getElementById('aumentar-fonte');
+        const botaoDiminuir = document.getElementById('diminuir-fonte');
+        const botaoContraste = document.getElementById('alto-contraste');
+        const botaoReset = document.getElementById('reset-fonte');
+
+        // Função para alternar o menu de acessibilidade
+        function alternarMenu() {
+            menuAberto = !menuAberto;
+            if (menuAberto) {
+                opcoesAcessibilidade.classList.add('ativo');
+            } else {
+                opcoesAcessibilidade.classList.remove('ativo');
+            }
+        }
+
+        // Função para aplicar tamanho da fonte
+        function aplicarTamanhoFonte() {
+            document.body.style.fontSize = tamanhoFonte + 'px';
+            
+            // Ajustar títulos proporcionalmente
+            const h1Elements = document.querySelectorAll('h1');
+            const h2Elements = document.querySelectorAll('h2');
+            const h3Elements = document.querySelectorAll('h3');
+            const h5Elements = document.querySelectorAll('h5');
+            
+            h1Elements.forEach(h1 => {
+                h1.style.fontSize = (tamanhoFonte * 2.5) + 'px';
+            });
+            
+            h2Elements.forEach(h2 => {
+                h2.style.fontSize = (tamanhoFonte * 2) + 'px';
+            });
+            
+            h3Elements.forEach(h3 => {
+                h3.style.fontSize = (tamanhoFonte * 1.75) + 'px';
+            });
+            
+            h5Elements.forEach(h5 => {
+                h5.style.fontSize = (tamanhoFonte * 1.25) + 'px';
+            });
+        }
+
+        // Função para alternar alto contraste
+        function alternarContraste() {
+            altoContraste = !altoContraste;
+            
+            if (altoContraste) {
+                document.body.style.background = '#000';
+                document.body.style.color = '#fff';
+                
+                // Alterar cards para alto contraste
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.background = '#333';
+                    card.style.color = '#fff';
+                    card.style.border = '2px solid #fff';
+                });
+                
+                // Alterar container principal
+                const container = document.querySelector('.container-main');
+                container.style.background = '#222';
+                container.style.color = '#fff';
+                
+                // Alterar hero section
+                const hero = document.querySelector('.hero');
+                hero.style.background = '#111';
+                hero.style.color = '#fff';
+                
+                botaoContraste.textContent = 'Normal';
+            } else {
+                // Restaurar cores originais
+                document.body.style.background = '';
+                document.body.style.color = '';
+                
+                const cards = document.querySelectorAll('.card');
+                cards.forEach(card => {
+                    card.style.background = '';
+                    card.style.color = '';
+                    card.style.border = '';
+                });
+                
+                const container = document.querySelector('.container-main');
+                container.style.background = '';
+                container.style.color = '';
+                
+                const hero = document.querySelector('.hero');
+                hero.style.background = '';
+                hero.style.color = '';
+                
+                botaoContraste.textContent = 'Contraste';
+            }
+        }
+
+        // Função para resetar configurações
+        function resetarConfiguracoes() {
+            tamanhoFonte = 16;
+            aplicarTamanhoFonte();
+            
+            if (altoContraste) {
+                alternarContraste();
+            }
+        }
+
+        // Event listeners
+        botaoAcessibilidade.addEventListener('click', alternarMenu);
+
+        botaoAumentar.addEventListener('click', () => {
+            if (tamanhoFonte < 24) {
+                tamanhoFonte += 2;
+                aplicarTamanhoFonte();
+            }
+        });
+
+        botaoDiminuir.addEventListener('click', () => {
+            if (tamanhoFonte > 12) {
+                tamanhoFonte -= 2;
+                aplicarTamanhoFonte();
+            }
+        });
+
+        botaoContraste.addEventListener('click', alternarContraste);
+        botaoReset.addEventListener('click', resetarConfiguracoes);
+
+        // Fechar menu ao clicar fora dele
+        document.addEventListener('click', (e) => {
+            if (!document.getElementById('acessibilidade').contains(e.target)) {
+                if (menuAberto) {
+                    alternarMenu();
+                }
+            }
+        });
+
+        // Navegação suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Aplicar tamanho inicial da fonte
+        aplicarTamanhoFonte();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9764836fc10488fb',t:'MTc1NjM5MTQ5OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
